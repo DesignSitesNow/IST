@@ -1,0 +1,853 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Onest:wght@400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --accent: #1D9E75;
+    --accent-light: #E1F5EE;
+    --accent-mid: #5DCAA5;
+    --ink: #0C1A14;
+    --ink2: #2C4A38;
+    --muted: #5F5E5A;
+    --border: rgba(0,0,0,0.08);
+    --surface: #F7F9F8;
+    --white: #ffffff;
+    --tag-bg: #E1F5EE;
+    --tag-text: #0F6E56;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+  }
+
+  body {
+    font-family: 'Onest', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  .section { padding: 72px 24px; max-width: 1000px; margin: 0 auto; }
+  .section-sm { padding: 48px 24px; max-width: 1000px; margin: 0 auto; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 24px;
+  }
+  .nav-inner {
+    max-width: 1000px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo { font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: -0.3px; color: var(--ink); }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links a {
+    font-size: 13px; color: var(--muted); padding: 6px 12px;
+    border-radius: 6px; cursor: pointer; text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-links a:hover { background: var(--surface); color: var(--ink); }
+  .nav-cta {
+    background: var(--accent); color: white; padding: 8px 20px;
+    border-radius: 8px; font-size: 13px; font-weight: 500;
+    cursor: pointer; border: none; font-family: 'Onest', sans-serif;
+    transition: opacity 0.15s;
+  }
+  .nav-cta:hover { opacity: 0.88; }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    padding: 80px 24px 72px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute; top: -20px; right: -40px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 200px; font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    line-height: 1; pointer-events: none;
+    white-space: nowrap;
+  }
+  .hero-inner { max-width: 1000px; margin: 0 auto; position: relative; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(29,158,117,0.15); color: var(--accent-mid);
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.5px;
+    margin-bottom: 24px;
+    border: 0.5px solid rgba(29,158,117,0.3);
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-mid); display: block; }
+  .hero-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+  }
+  .hero-title .accent { color: var(--accent-mid); }
+  .hero-sub {
+    font-size: 17px; color: rgba(255,255,255,0.55);
+    max-width: 540px; margin-bottom: 40px; line-height: 1.7;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: white;
+    padding: 14px 28px; border-radius: 10px;
+    font-size: 15px; font-weight: 600;
+    cursor: pointer; border: none; font-family: 'Onest', sans-serif;
+    transition: opacity 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-ghost {
+    background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.8);
+    padding: 14px 28px; border-radius: 10px;
+    font-size: 15px; font-weight: 500;
+    cursor: pointer; border: 0.5px solid rgba(255,255,255,0.15); font-family: 'Onest', sans-serif;
+    transition: background 0.15s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 60px;
+    border-top: 0.5px solid rgba(255,255,255,0.1);
+    padding-top: 32px; flex-wrap: wrap;
+  }
+  .hero-stat-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 28px; font-weight: 700; color: white; line-height: 1;
+  }
+  .hero-stat-num span { color: var(--accent-mid); }
+  .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+
+  /* SECTION HEADERS */
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(22px, 3.5vw, 34px);
+    font-weight: 700; color: var(--ink);
+    line-height: 1.2; letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+  .section-desc { font-size: 16px; color: var(--muted); max-width: 520px; line-height: 1.7; }
+
+  /* CAREER SECTION */
+  .career-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px; margin-top: 40px;
+  }
+  .career-card {
+    background: var(--white); border: 0.5px solid var(--border);
+    border-radius: 14px; padding: 24px;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+  .career-card:hover { transform: translateY(-3px); border-color: var(--accent-mid); }
+  .career-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 16px;
+  }
+  .career-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .career-company { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  .career-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    padding: 3px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 500;
+    background: var(--tag-bg); color: var(--tag-text);
+  }
+  .tag.coral { background: var(--coral-light); color: var(--coral); }
+  .tag.blue { background: var(--blue-light); color: var(--blue); }
+  .tag.amber { background: var(--amber-light); color: var(--amber); }
+
+  .salary-banner {
+    background: var(--surface); border-radius: 14px;
+    padding: 28px 32px; margin-top: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+    border: 0.5px solid var(--border);
+  }
+  .salary-text { font-size: 14px; color: var(--muted); }
+  .salary-num {
+    font-family: 'Unbounded', sans-serif; font-size: 32px; font-weight: 700; color: var(--ink);
+  }
+  .salary-num span { color: var(--accent); }
+
+  /* REVIEWS */
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px; margin-top: 40px;
+  }
+  .review-card {
+    background: var(--surface); border-radius: 14px; padding: 24px;
+    border: 0.5px solid var(--border); position: relative;
+  }
+  .review-quote {
+    font-size: 14px; color: var(--ink2); line-height: 1.7;
+    margin-bottom: 20px; font-style: italic;
+  }
+  .review-quote::before { content: '"'; font-family: 'Unbounded', sans-serif; font-size: 40px; color: var(--accent-mid); line-height: 0.5; display: block; margin-bottom: 8px; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600;
+    background: var(--accent); color: white;
+    flex-shrink: 0;
+  }
+  .review-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .review-role { font-size: 11px; color: var(--muted); }
+  .stars { color: #F5A623; font-size: 12px; margin-bottom: 4px; }
+
+  /* VIDEO PLACEHOLDER */
+  .video-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px;
+  }
+  .video-card {
+    border-radius: 14px; overflow: hidden; position: relative;
+    aspect-ratio: 16/9; cursor: pointer;
+    border: 0.5px solid var(--border);
+  }
+  .video-bg {
+    width: 100%; height: 100%; object-fit: cover;
+    background: var(--ink2);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .video-thumb {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #0C2A1E 0%, #1D9E75 100%);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 8px;
+  }
+  .video-thumb2 { background: linear-gradient(135deg, #0C1A2E 0%, #185FA5 100%); }
+  .play-btn {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(255,255,255,0.95);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+  }
+  .video-card:hover .play-btn { transform: scale(1.1); }
+  .play-arrow {
+    width: 0; height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-left: 14px solid var(--ink);
+    margin-left: 3px;
+  }
+  .video-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    padding: 16px 14px 12px; color: white;
+    font-size: 12px; font-weight: 500;
+  }
+
+  /* TEACHERS */
+  .teachers-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px; margin-top: 40px;
+  }
+  .teacher-card {
+    border-radius: 14px; overflow: hidden;
+    border: 0.5px solid var(--border);
+    background: var(--white);
+    transition: transform 0.2s;
+    cursor: default;
+  }
+  .teacher-card:hover { transform: translateY(-3px); }
+  .teacher-photo {
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700; color: white;
+    font-size: 36px;
+  }
+  .teacher-info { padding: 16px; }
+  .teacher-name { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+  .teacher-role { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
+  .teacher-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+  .teacher-tag {
+    font-size: 10px; padding: 2px 8px; border-radius: 20px;
+    background: var(--surface); color: var(--ink2); font-weight: 500;
+  }
+
+  /* CURRICULUM */
+  .curriculum-tabs { display: flex; gap: 8px; margin-top: 40px; flex-wrap: wrap; }
+  .curr-tab {
+    padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 500;
+    cursor: pointer; border: 0.5px solid var(--border);
+    background: var(--white); color: var(--muted);
+    transition: all 0.15s;
+  }
+  .curr-tab.active { background: var(--accent); color: white; border-color: var(--accent); }
+  .curr-content { margin-top: 24px; }
+  .curr-panel { display: none; }
+  .curr-panel.active { display: block; }
+
+  .subjects-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px;
+  }
+  .subject-item {
+    background: var(--surface); border-radius: 10px; padding: 14px 16px;
+    border: 0.5px solid var(--border); display: flex; align-items: flex-start; gap: 10px;
+  }
+  .subject-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 5px; }
+  .subject-name { font-size: 13px; color: var(--ink2); line-height: 1.4; }
+  .subject-credits { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .curriculum-path {
+    background: var(--surface); border-radius: 14px; padding: 28px;
+    border: 0.5px solid var(--border); margin-top: 24px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  }
+  .path-year {
+    position: relative; padding: 0 12px;
+    border-right: 0.5px solid var(--border);
+  }
+  .path-year:last-child { border-right: none; }
+  .path-year-label {
+    font-size: 10px; font-weight: 600; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+  }
+  .path-year-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .path-courses { font-size: 11px; color: var(--muted); line-height: 1.8; }
+
+  /* LABS */
+  .labs-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px; margin-top: 40px;
+  }
+  .lab-card {
+    border-radius: 14px; overflow: hidden; border: 0.5px solid var(--border);
+    background: var(--white); transition: transform 0.2s;
+  }
+  .lab-card:hover { transform: translateY(-3px); }
+  .lab-visual {
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 8px; padding: 20px;
+    position: relative;
+  }
+  .lab-icon-lg { font-size: 48px; }
+  .lab-info { padding: 16px 18px; }
+  .lab-name { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .lab-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* CTA */
+  .cta-section {
+    background: var(--ink); margin: 0;
+    padding: 72px 24px;
+  }
+  .cta-inner {
+    max-width: 1000px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center;
+  }
+  .cta-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(24px, 3.5vw, 38px); font-weight: 700;
+    color: white; letter-spacing: -0.5px; line-height: 1.2; margin-bottom: 12px;
+  }
+  .cta-title span { color: var(--accent-mid); }
+  .cta-sub { font-size: 15px; color: rgba(255,255,255,0.5); }
+  .cta-form { display: flex; flex-direction: column; gap: 10px; min-width: 280px; }
+  .cta-input {
+    background: rgba(255,255,255,0.08);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    border-radius: 10px; padding: 12px 16px;
+    font-size: 14px; color: white; font-family: 'Onest', sans-serif;
+    outline: none;
+  }
+  .cta-input::placeholder { color: rgba(255,255,255,0.35); }
+  .cta-input:focus { border-color: var(--accent-mid); }
+
+  /* DIVIDER */
+  .divider { height: 0.5px; background: var(--border); max-width: 1000px; margin: 0 auto 0; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .video-row { grid-template-columns: 1fr; }
+    .curriculum-path { grid-template-columns: 1fr 1fr; }
+    .cta-inner { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">КН<span>УБА</span> · ІСТ</div>
+    <div class="nav-links">
+      <a onclick="scrollToSection('careers')">Кар'єра</a>
+      <a onclick="scrollToSection('curriculum')">Програма</a>
+      <a onclick="scrollToSection('teachers')">Викладачі</a>
+      <a onclick="scrollToSection('labs')">Лабораторії</a>
+    </div>
+    <button class="nav-cta" onclick="scrollToSection('cta')">Подати заявку</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-text">ІСТ</div>
+  <div class="hero-inner">
+    <div class="hero-badge">Бакалаврська програма · 2026</div>
+    <div class="hero-title">
+      Інформаційні<br><span class="accent">системи та технології</span>
+    </div>
+    <div class="hero-sub">
+      Стань розробником, аналітиком або AI-інженером. Навчайся у реальних проєктах — від коду до архітектури.
+    </div>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="scrollToSection('cta')">Дізнатись про вступ</button>
+      <button class="btn-ghost" onclick="scrollToSection('curriculum')">Переглянути програму</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">240<span> ЄКТС</span></div>
+        <div class="hero-stat-label">обсяг програми</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">3<span>р 10м</span></div>
+        <div class="hero-stat-label">термін навчання</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">90<span>%</span></div>
+        <div class="hero-stat-label">викладачів з ученим ступенем</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">2021</div>
+        <div class="hero-stat-label">рік акредитації НАЗЯВО</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAREERS -->
+<div id="careers">
+  <div class="section">
+    <div class="section-label">Ким ти станеш</div>
+    <div class="section-title">Конкретні кар'єрні шляхи</div>
+    <div class="section-desc">Наші випускники працюють у провідних ІТ-компаніях, банках та стартапах. Ось де ти можеш опинитись.</div>
+
+    <div class="career-grid">
+      <div class="career-card">
+        <div class="career-icon" style="background:#E1F5EE;">💻</div>
+        <div class="career-title">Fullstack-розробник</div>
+        <div class="career-company">ІТ-компанії, стартапи, аутстаф</div>
+        <div class="career-tags">
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag blue">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="career-card">
+        <div class="career-icon" style="background:#E6F1FB;">🧠</div>
+        <div class="career-title">AI / ML інженер</div>
+        <div class="career-company">Продуктові компанії, R&D</div>
+        <div class="career-tags">
+          <span class="tag">Python</span>
+          <span class="tag blue">TensorFlow</span>
+          <span class="tag amber">Data Science</span>
+        </div>
+      </div>
+      <div class="career-card">
+        <div class="career-icon" style="background:#FAECE7;">📊</div>
+        <div class="career-title">Бізнес-аналітик</div>
+        <div class="career-company">Банки, страхові, консалтинг</div>
+        <div class="career-tags">
+          <span class="tag coral">Фінтех</span>
+          <span class="tag">SQL</span>
+          <span class="tag amber">Power BI</span>
+        </div>
+      </div>
+      <div class="career-card">
+        <div class="career-icon" style="background:#F1EFE8;">🛡️</div>
+        <div class="career-title">Спеціаліст з кібербезпеки</div>
+        <div class="career-company">Держсектор, банки, ІТ</div>
+        <div class="career-tags">
+          <span class="tag">Security</span>
+          <span class="tag coral">Penetration</span>
+          <span class="tag blue">Networks</span>
+        </div>
+      </div>
+      <div class="career-card">
+        <div class="career-icon" style="background:#FAEEDA;">☁️</div>
+        <div class="career-title">Хмарний архітектор</div>
+        <div class="career-company">Enterprise, SaaS-продукти</div>
+        <div class="career-tags">
+          <span class="tag amber">AWS</span>
+          <span class="tag">Azure</span>
+          <span class="tag blue">DevOps</span>
+        </div>
+      </div>
+      <div class="career-card">
+        <div class="career-icon" style="background:#E1F5EE;">🗂️</div>
+        <div class="career-title">PM / IT-менеджер проєкту</div>
+        <div class="career-company">Будь-яка ІТ-компанія</div>
+        <div class="career-tags">
+          <span class="tag">Agile</span>
+          <span class="tag">Scrum</span>
+          <span class="tag amber">Leadership</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="salary-banner">
+      <div>
+        <div class="salary-text">Медіанна зарплата junior-спеціаліста через рік після випуску</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">Дані ринку праці України та Польщі, 2024–2025</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="salary-num">$1 200<span>–2 500</span></div>
+        <div style="font-size:12px;color:var(--muted);">на місяць · дистанційно</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- REVIEWS -->
+<div id="reviews">
+  <div class="section">
+    <div class="section-label">Чому обирають нас</div>
+    <div class="section-title">Студенти та випускники про програму</div>
+    <div class="section-desc">Реальні відгуки людей, які вже пройшли цей шлях.</div>
+
+    <div class="video-row" style="margin-top:32px;">
+      <div class="video-card" onclick="sendPrompt('Розкажи більше про студентські відгуки програми ІСТ КНУБА')">
+        <div class="video-thumb">
+          <div class="play-btn"><div class="play-arrow"></div></div>
+        </div>
+        <div class="video-caption">Анастасія, 4-й курс — про проєктне навчання</div>
+      </div>
+      <div class="video-card" onclick="sendPrompt('Де працюють випускники ІСТ КНУБА?')">
+        <div class="video-thumb video-thumb2">
+          <div class="play-btn"><div class="play-arrow"></div></div>
+        </div>
+        <div class="video-caption">Іван, випускник 2024 — зараз у Tier1 продуктовій компанії</div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <div class="review-quote">Програма дала мені розуміння не просто "як писати код", а як думати як інженер. Після 3-го курсу я вже проходив стажування у Польщі.</div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:#185FA5;">ДК</div>
+          <div>
+            <div class="review-name">Дмитро Коваленко</div>
+            <div class="review-role">Випускник 2024 · Junior Dev у Wrocław</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <div class="review-quote">Мені подобається, що поряд з теорією є реальні курсові на Python і JS. Викладачі — практики, не просто теоретики з підручником.</div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:#D85A30;">ОМ</div>
+          <div>
+            <div class="review-name">Оксана Мельник</div>
+            <div class="review-role">Студентка 3-го курсу · стажування в ЛІРА-САПР</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★☆</div>
+        <div class="review-quote">Вибіркові предмети по AI та хмарних технологіях — справжнє конкурентне перевага. Такого не знайдеш у більшості університетів.</div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:#BA7517;">АС</div>
+          <div>
+            <div class="review-name">Андрій Сич</div>
+            <div class="review-role">Студент 4-го курсу · фріланс на Upwork</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- TEACHERS -->
+<div id="teachers">
+  <div class="section">
+    <div class="section-label">Хто тебе навчатиме</div>
+    <div class="section-title">Команда програми</div>
+    <div class="section-desc">Науковці з досвідом у реальних проєктах. Більшість — доктори наук та активні дослідники.</div>
+
+    <div class="teachers-grid">
+      <div class="teacher-card">
+        <div class="teacher-photo" style="background:linear-gradient(135deg,#0F6E56,#1D9E75);">ЄБ</div>
+        <div class="teacher-info">
+          <div class="teacher-name">Бородавка Є.В.</div>
+          <div class="teacher-role">Д.т.н., проф., завідувач кафедри ІТ проєктування</div>
+          <div class="teacher-tags">
+            <span class="teacher-tag">AI-системи</span>
+            <span class="teacher-tag">BIM</span>
+          </div>
+        </div>
+      </div>
+      <div class="teacher-card">
+        <div class="teacher-photo" style="background:linear-gradient(135deg,#0C447C,#378ADD);">ОТ</div>
+        <div class="teacher-info">
+          <div class="teacher-name">Терентьєв О.О.</div>
+          <div class="teacher-role">Д.т.н., проф., кафедра ІТ проєктування та прикладної математики</div>
+          <div class="teacher-tags">
+            <span class="teacher-tag">Моделювання</span>
+            <span class="teacher-tag">Оптимізація</span>
+          </div>
+        </div>
+      </div>
+      <div class="teacher-card">
+        <div class="teacher-photo" style="background:linear-gradient(135deg,#3C3489,#7F77DD);">СБ</div>
+        <div class="teacher-info">
+          <div class="teacher-name">Бушуєв С.Д.</div>
+          <div class="teacher-role">Д.т.н., проф., кафедра управління проєктами</div>
+          <div class="teacher-tags">
+            <span class="teacher-tag">IT-проєкти</span>
+            <span class="teacher-tag">PMO</span>
+          </div>
+        </div>
+      </div>
+      <div class="teacher-card">
+        <div class="teacher-photo" style="background:linear-gradient(135deg,#712B13,#D85A30);">АБ</div>
+        <div class="teacher-info">
+          <div class="teacher-name">Бугров А.А.</div>
+          <div class="teacher-role">PhD, старший викладач кафедри ІТ проєктування</div>
+          <div class="teacher-tags">
+            <span class="teacher-tag">Програмування</span>
+            <span class="teacher-tag">Алгоритми</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;background:var(--surface);border-radius:14px;padding:24px 28px;border:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+      <div>
+        <div style="font-weight:600;color:var(--ink);margin-bottom:4px;">Запитай викладача напряму</div>
+        <div style="font-size:13px;color:var(--muted);">Відкриті години консультацій щотижня для вступників</div>
+      </div>
+      <button class="btn-primary" style="font-size:13px;padding:10px 20px;" onclick="sendPrompt('Як зв\'язатись з викладачами програми ІСТ КНУБА для консультації?')">
+        Записатись на консультацію ↗
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CURRICULUM -->
+<div id="curriculum">
+  <div class="section">
+    <div class="section-label">Що ти вивчатимеш</div>
+    <div class="section-title">Структура програми</div>
+    <div class="section-desc">240 кредитів ЄКТС, 4 роки, 40+ дисциплін. Ось що тебе чекає по роках.</div>
+
+    <div class="curriculum-path">
+      <div class="path-year">
+        <div class="path-year-label">Курс 1</div>
+        <div class="path-year-title">Фундамент</div>
+        <div class="path-courses">
+          Математика<br>Фізика<br>Програмування<br>Алгоритми<br>Дискретна математика
+        </div>
+      </div>
+      <div class="path-year">
+        <div class="path-year-label">Курс 2</div>
+        <div class="path-year-title">Інженерія</div>
+        <div class="path-courses">
+          ООП<br>Теорія ймовірностей<br>Теорія алгоритмів<br>Комп'ютерне проєктування
+        </div>
+      </div>
+      <div class="path-year">
+        <div class="path-year-label">Курс 3</div>
+        <div class="path-year-title">Спеціалізація</div>
+        <div class="path-courses">
+          Бази даних<br>Нейронні мережі<br>Кросплатформне програмування<br>Системний аналіз<br>Вебпрограмування
+        </div>
+      </div>
+      <div class="path-year">
+        <div class="path-year-label">Курс 4</div>
+        <div class="path-year-title">Практика & Диплом</div>
+        <div class="path-courses">
+          IT-управління проєктами<br>Практика<br>Дипломна робота<br>AI-моделювання
+        </div>
+      </div>
+    </div>
+
+    <div class="curriculum-tabs">
+      <button class="curr-tab active" onclick="switchTab('year1')">1-й курс</button>
+      <button class="curr-tab" onclick="switchTab('year2')">2-й курс</button>
+      <button class="curr-tab" onclick="switchTab('year3')">3-й курс</button>
+      <button class="curr-tab" onclick="switchTab('year4')">4-й курс</button>
+    </div>
+
+    <div class="curr-content">
+      <div class="curr-panel active" id="panel-year1">
+        <div class="subjects-grid">
+          <div class="subject-item"><div class="subject-dot"></div><div><div class="subject-name">Фізичне виховання</div><div class="subject-credits">6 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot"></div><div><div class="subject-name">Фізика</div><div class="subject-credits">7 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot"></div><div><div class="subject-name">Математичний аналіз</div><div class="subject-credits">8 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot"></div><div><div class="subject-name">Дискретна математика</div><div class="subject-credits">7 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot"></div><div><div class="subject-name">Програмування та алгоритмічні мови</div><div class="subject-credits">8 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot"></div><div><div class="subject-name">Основи цифрової компетентності та безпеки даних</div><div class="subject-credits">3 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot"></div><div><div class="subject-name">Вступ до спеціальності</div><div class="subject-credits">3 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot"></div><div><div class="subject-name">Ділова іноземна мова</div><div class="subject-credits">3 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot"></div><div><div class="subject-name">Екологія та безпека</div><div class="subject-credits">3 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot"></div><div><div class="subject-name">Офісні інформаційні технології</div><div class="subject-credits">3 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot"></div><div><div class="subject-name">Історія української державності та культури</div><div class="subject-credits">3 кр</div></div></div>
+        </div>
+      </div>
+      <div class="curr-panel" id="panel-year2">
+        <div class="subjects-grid">
+          <div class="subject-item"><div class="subject-dot" style="background:var(--blue)"></div><div><div class="subject-name">Чисельні методи в інформатиці</div><div class="subject-credits">3 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--blue)"></div><div><div class="subject-name">Теорія рядів дійсної та комплексної змінної</div><div class="subject-credits">4 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--blue)"></div><div><div class="subject-name">Теорія алгоритмів</div><div class="subject-credits">3 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--blue)"></div><div><div class="subject-name">Об'єктно-орієнтоване програмування</div><div class="subject-credits">7.5 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--blue)"></div><div><div class="subject-name">Основи електротехніки та електроніки</div><div class="subject-credits">3 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--blue)"></div><div><div class="subject-name">Теорія ймовірності</div><div class="subject-credits">6 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--blue)"></div><div><div class="subject-name">Технології комп'ютерного проєктування</div><div class="subject-credits">3 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--blue)"></div><div><div class="subject-name">Програмування робототехнічних систем</div><div class="subject-credits">3.5 кр</div></div></div>
+        </div>
+      </div>
+      <div class="curr-panel" id="panel-year3">
+        <div class="subjects-grid">
+          <div class="subject-item"><div class="subject-dot" style="background:var(--coral)"></div><div><div class="subject-name">Організація баз даних та знань</div><div class="subject-credits">7.5 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--coral)"></div><div><div class="subject-name">Кросплатформне програмування</div><div class="subject-credits">7.5 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--coral)"></div><div><div class="subject-name">Дослідження операцій</div><div class="subject-credits">4 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--coral)"></div><div><div class="subject-name">Нейронні мережі та штучний інтелект</div><div class="subject-credits">3 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--coral)"></div><div><div class="subject-name">Теорія нечітких множин та генетичні алгоритми</div><div class="subject-credits">3 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--coral)"></div><div><div class="subject-name">Системний аналіз</div><div class="subject-credits">3 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--coral)"></div><div><div class="subject-name">Вебпрограмування</div><div class="subject-credits">4 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--coral)"></div><div><div class="subject-name">Виробнича практика</div><div class="subject-credits">6 кр</div></div></div>
+        </div>
+      </div>
+      <div class="curr-panel" id="panel-year4">
+        <div class="subjects-grid">
+          <div class="subject-item"><div class="subject-dot" style="background:var(--amber)"></div><div><div class="subject-name">Методи експертних оцінок в системах підтримки рішень</div><div class="subject-credits">4 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--amber)"></div><div><div class="subject-name">Управління ІТ-проєктами</div><div class="subject-credits">5 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--amber)"></div><div><div class="subject-name">Інформаційні технології розпізнавання зображень</div><div class="subject-credits">4 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--amber)"></div><div><div class="subject-name">Моделювання задач штучного інтелекту</div><div class="subject-credits">4 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--amber)"></div><div><div class="subject-name">Переддипломна практика</div><div class="subject-credits">6 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--amber)"></div><div><div class="subject-name">Фахова іноземна мова</div><div class="subject-credits">3 кр</div></div></div>
+          <div class="subject-item"><div class="subject-dot" style="background:var(--amber)"></div><div><div class="subject-name">Кваліфікаційна випускна робота</div><div class="subject-credits">9 кр</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- LABS -->
+<div id="labs">
+  <div class="section">
+    <div class="section-label">Де ти будеш навчатись</div>
+    <div class="section-title">Лабораторії та аудиторії</div>
+    <div class="section-desc">Сучасна інфраструктура для розробки, проєктування та наукових досліджень прямо в центрі Києва.</div>
+
+    <div class="labs-grid">
+      <div class="lab-card">
+        <div class="lab-visual" style="background:linear-gradient(135deg,#0C2A1E,#1D9E75);">
+          <div style="font-size:52px;">🖥️</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.6);font-weight:500;text-align:center;">30 робочих місць · сучасні ПК</div>
+        </div>
+        <div class="lab-info">
+          <div class="lab-name">Комп'ютерна лабораторія програмування</div>
+          <div class="lab-desc">Розробка ПЗ, курсові проєкти, командні хакатони. Ліцензоване ПЗ для навчання.</div>
+        </div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-visual" style="background:linear-gradient(135deg,#0C1A2E,#185FA5);">
+          <div style="font-size:52px;">🤖</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.6);font-weight:500;text-align:center;">Робототехніка · IoT · сенсори</div>
+        </div>
+        <div class="lab-info">
+          <div class="lab-name">Лабораторія робототехніки та IoT</div>
+          <div class="lab-desc">Програмування embedded-систем, розробка IoT-рішень. Arduino, Raspberry Pi, промислові контролери.</div>
+        </div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-visual" style="background:linear-gradient(135deg,#3C3489,#7F77DD);">
+          <div style="font-size:52px;">🧊</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.6);font-weight:500;text-align:center;">BIM · 3D-проєктування</div>
+        </div>
+        <div class="lab-info">
+          <div class="lab-name">Студія BIM та комп'ютерної графіки</div>
+          <div class="lab-desc">Uniq особливість КНУБА — BIM-проєктування на перетині IT та будівництва. Autodesk, Revit, LIRA-SAPR.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div style="background:var(--surface);border-radius:12px;padding:20px;border:0.5px solid var(--border);">
+        <div style="font-size:24px;margin-bottom:8px;">📡</div>
+        <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Moodle-платформа</div>
+        <div style="font-size:12px;color:var(--muted);">Усі матеріали, завдання та консультації — онлайн цілодобово. Підтримка дистанційного навчання.</div>
+      </div>
+      <div style="background:var(--surface);border-radius:12px;padding:20px;border:0.5px solid var(--border);">
+        <div style="font-size:24px;margin-bottom:8px;">📚</div>
+        <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Науково-технічна бібліотека</div>
+        <div style="font-size:12px;color:var(--muted);">Електронний доступ до підручників, наукових журналів та баз даних — з будь-якого пристрою.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section" id="cta">
+  <div class="cta-inner">
+    <div>
+      <div class="cta-title">Готовий стати<br><span>частиною команди?</span></div>
+      <div class="cta-sub">Вступ відкривається у 2026 р. Залишай контакт — надішлемо всю інформацію першим.</div>
+    </div>
+    <div class="cta-form">
+      <input class="cta-input" type="text" placeholder="Твоє ім'я" id="nameInput" />
+      <input class="cta-input" type="email" placeholder="Email або Telegram" id="contactInput" />
+      <button class="btn-primary" onclick="handleSubmit()" style="text-align:center;">
+        Отримати гайд вступника →
+      </button>
+      <div style="font-size:11px;color:rgba(255,255,255,0.3);text-align:center;">
+        Без спаму. Тільки важлива інформація про програму.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+function switchTab(year) {
+  document.querySelectorAll('.curr-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.curr-panel').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('panel-' + year).classList.add('active');
+}
+
+function handleSubmit() {
+  const name = document.getElementById('nameInput').value.trim();
+  const contact = document.getElementById('contactInput').value.trim();
+  if (name && contact) {
+    sendPrompt('Студент ' + name + ' (' + contact + ') зацікавлений у вступі на програму ІСТ КНУБА. Що йому потрібно знати про вступну кампанію 2026?');
+  } else {
+    sendPrompt('Які умови вступу на програму ІСТ КНУБА у 2026 році?');
+  }
+}
+</script>
